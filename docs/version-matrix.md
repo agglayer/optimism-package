@@ -28,7 +28,7 @@ What kurtosis-cdk deploys through this package: the default L2 clients, the serv
 | op-node     | [1.21.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-node/v1.21.0)         | [1.21.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-node/v1.21.0)     | ✅ up to date |
 | op-proposer | [1.17.1](https://github.com/ethereum-optimism/optimism/releases/tag/op-proposer/v1.17.1)     | [1.17.1](https://github.com/ethereum-optimism/optimism/releases/tag/op-proposer/v1.17.1) | ✅ up to date |
 | op-reth     | [2.10.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-reth/v2.10.0)         | [2.10.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-reth/v2.10.0)     | ✅ up to date |
-| proxyd      | [4.37.0](https://github.com/ethereum-optimism/infra/releases/tag/proxyd/v4.37.0)             | [4.37.0](https://github.com/ethereum-optimism/infra/releases/tag/proxyd/v4.37.0)         | ✅ up to date |
+| proxyd      | [4.38.0](https://github.com/ethereum-optimism/infra/releases/tag/proxyd/v4.38.0)             | [4.38.0](https://github.com/ethereum-optimism/infra/releases/tag/proxyd/v4.38.0)         | ✅ up to date |
 
 ### Not tracked
 
@@ -72,7 +72,7 @@ Tools pinned in [`mise.toml`](https://github.com/agglayer/optimism-package/blob/
 
 | Tool          | Pinned version                                                                  | Latest stable version                                                           | Status        |
 | ------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------- |
-| foundry       | [1.10.0](https://github.com/foundry-rs/foundry/releases/tag/v1.10.0)            | [1.10.0](https://github.com/foundry-rs/foundry/releases/tag/v1.10.0)            | ✅ up to date |
+| foundry       | [1.10.1](https://github.com/foundry-rs/foundry/releases/tag/v1.10.1)            | [1.10.1](https://github.com/foundry-rs/foundry/releases/tag/v1.10.1)            | ✅ up to date |
 | just          | [1.59.0](https://github.com/casey/just/releases/tag/1.59.0)                     | [1.59.0](https://github.com/casey/just/releases/tag/1.59.0)                     | ✅ up to date |
 | kurtosis      | [1.23.0](https://github.com/kurtosis-tech/kurtosis/releases/tag/1.23.0)         | [1.23.0](https://github.com/kurtosis-tech/kurtosis/releases/tag/1.23.0)         | ✅ up to date |
 | kurtosis-lint | [0.0.7](https://github.com/ethereum-optimism/kurtosis-lint/releases/tag/v0.0.7) | [0.0.7](https://github.com/ethereum-optimism/kurtosis-lint/releases/tag/v0.0.7) | ✅ up to date |
@@ -87,7 +87,7 @@ External Kurtosis packages the package depends on. Versions are pinned in the [`
 
 | Package                                                                                    | Pinned version                                                                                                | Latest stable version                                                                                                | Status        |
 | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ------------- |
-| [github.com/ethpandaops/ethereum-package](https://github.com/ethpandaops/ethereum-package) | [eb4af7ea4048](https://github.com/ethpandaops/ethereum-package/tree/eb4af7ea40480bf237c0dcda2ec7a8aaef9e4665) | [HEAD (eb4af7ea4048)](https://github.com/ethpandaops/ethereum-package/tree/eb4af7ea40480bf237c0dcda2ec7a8aaef9e4665) | ✅ up to date |
+| [github.com/ethpandaops/ethereum-package](https://github.com/ethpandaops/ethereum-package) | [a438d292270f](https://github.com/ethpandaops/ethereum-package/tree/a438d292270f4086ae9720adf2d287a1e58caa6a) | [HEAD (a438d292270f)](https://github.com/ethpandaops/ethereum-package/tree/a438d292270f4086ae9720adf2d287a1e58caa6a) | ✅ up to date |
 
 ### Additional
 

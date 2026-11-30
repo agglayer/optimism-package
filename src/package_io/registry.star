@@ -80,7 +80,7 @@ _DEFAULT_IMAGES = {
     # Interop Monitor
     OP_INTEROP_MON: "us-docker.pkg.dev/oplabs-tools-artifacts/images/op-interop-mon:v0.1.0",
     # Proxyd
-    PROXYD: "us-docker.pkg.dev/oplabs-tools-artifacts/images/proxyd:v4.37.0",
+    PROXYD: "us-docker.pkg.dev/oplabs-tools-artifacts/images/proxyd:v4.38.0",
     # Sidecar
     ROLLUP_BOOST: "flashbots/rollup-boost:v0.7.17",
     # DA Server
