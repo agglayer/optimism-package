@@ -225,6 +225,13 @@ def test_build_chain_intent(plan):
         "0xabc123",
     )
     expect.eq(intent_chain["dangerousAdditionalDisputeGames"][0]["vmType"], "CANNON")
+    expect.eq(
+        [
+            g["respectedGameType"]
+            for g in intent_chain["dangerousAdditionalDisputeGames"]
+        ],
+        [0, 1],
+    )
     expect.eq(intent_chain["dangerousAltDAConfig"]["useAltDA"], False)
 
 

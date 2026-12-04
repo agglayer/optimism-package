@@ -218,7 +218,7 @@ optimism_package:
             # The Docker image that should be used for the EL client; leave blank to use the default for the client type
             # Defaults by client:
             # - op-geth: us-docker.pkg.dev/oplabs-tools-artifacts/images/op-geth:v1.101702.2
-            # - op-reth: us-docker.pkg.dev/oplabs-tools-artifacts/images/op-reth:v2.10.0
+            # - op-reth: us-docker.pkg.dev/oplabs-tools-artifacts/images/op-reth:v2.11.0
             # - op-erigon: testinprod/op-erigon:v2.61.3-0.9.5
             # - op-nethermind: nethermind/nethermind:1.32.4
             # - op-besu: ghcr.io/optimism-java/op-besu:v0.2.2
@@ -346,7 +346,7 @@ optimism_package:
             # The Docker image that should be used for the builder EL client; leave blank to use the default for the client type
             # Defaults by client:
             # - op-geth: us-docker.pkg.dev/oplabs-tools-artifacts/images/op-geth:v1.101702.2
-            # - op-reth: us-docker.pkg.dev/oplabs-tools-artifacts/images/op-reth:v2.10.0
+            # - op-reth: us-docker.pkg.dev/oplabs-tools-artifacts/images/op-reth:v2.11.0
             # - op-rbuilder: us-docker.pkg.dev/oplabs-tools-artifacts/images/op-rbuilder:sha-0ec0644
             image: ""
 
@@ -454,7 +454,9 @@ optimism_package:
         extra_params: []
 
         # Dispute game type to create via the configured DisputeGameFactory
-        game_type: 0
+        # One of 1 (PERMISSIONED_CANNON), 5 (SUPER_PERMISSIONED), 8 (CANNON_KONA), 9 (SUPER_CANNON_KONA) or 254 (FAST)
+        # OP Mainnet uses 9 with 5 as fallback, which needs an interop setup; single-chain devnets use 1
+        game_type: 1
 
         # Interval between submitting L2 output proposals
         proposal_internal: 10m

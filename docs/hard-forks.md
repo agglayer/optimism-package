@@ -8,22 +8,23 @@ Hard forks of the L1 and of the OP Stack L2: when the devnet activates each one,
 
 Fork epochs are the ethereum-package `minimal` preset defaults, overridden in the `network_params` of [`.github/tests/custom.yaml`](https://github.com/agglayer/optimism-package/blob/main/.github/tests/custom.yaml).
 
-| CL fork   | EL fork   | Devnet status | Devnet epoch | Sepolia epoch                                         | Mainnet epoch                                 |
-| --------- | --------- | ------------- | ------------ | ----------------------------------------------------- | --------------------------------------------- |
-| gloas     | amsterdam | ✅ enabled    | 0            | [353024](https://beaconscan.com/sepolia/epoch/353024) | —                                             |
-| bpo_2     | bpo2      | ✅ enabled    | 0            | [275712](https://beaconscan.com/sepolia/epoch/275712) | [419072](https://beaconscan.com/epoch/419072) |
-| bpo_1     | bpo1      | ✅ enabled    | 0            | [274176](https://beaconscan.com/sepolia/epoch/274176) | [412672](https://beaconscan.com/epoch/412672) |
-| fulu      | osaka     | ✅ enabled    | 0            | [272640](https://beaconscan.com/sepolia/epoch/272640) | [411392](https://beaconscan.com/epoch/411392) |
-| electra   | prague    | ✅ enabled    | 0            | [222464](https://beaconscan.com/sepolia/epoch/222464) | [364032](https://beaconscan.com/epoch/364032) |
-| deneb     | cancun    | ✅ enabled    | 0            | [132608](https://beaconscan.com/sepolia/epoch/132608) | [269568](https://beaconscan.com/epoch/269568) |
-| capella   | shanghai  | ✅ enabled    | 0            | [56832](https://beaconscan.com/sepolia/epoch/56832)   | [194048](https://beaconscan.com/epoch/194048) |
-| bellatrix | —         | ✅ enabled    | 0            | [100](https://beaconscan.com/sepolia/epoch/100)       | [144896](https://beaconscan.com/epoch/144896) |
-| altair    | —         | ✅ enabled    | 0            | [50](https://beaconscan.com/sepolia/epoch/50)         | [74240](https://beaconscan.com/epoch/74240)   |
+| CL fork   | EL fork   | Devnet status        | Devnet epoch | Sepolia epoch                                         | Mainnet epoch                                 |
+| --------- | --------- | -------------------- | ------------ | ----------------------------------------------------- | --------------------------------------------- |
+| eip8483   | —         | ⏳ not supported yet | —            | —                                                     | —                                             |
+| gloas     | amsterdam | ✅ enabled           | 0            | [353024](https://beaconscan.com/sepolia/epoch/353024) | —                                             |
+| bpo_2     | bpo2      | ✅ enabled           | 0            | [275712](https://beaconscan.com/sepolia/epoch/275712) | [419072](https://beaconscan.com/epoch/419072) |
+| bpo_1     | bpo1      | ✅ enabled           | 0            | [274176](https://beaconscan.com/sepolia/epoch/274176) | [412672](https://beaconscan.com/epoch/412672) |
+| fulu      | osaka     | ✅ enabled           | 0            | [272640](https://beaconscan.com/sepolia/epoch/272640) | [411392](https://beaconscan.com/epoch/411392) |
+| electra   | prague    | ✅ enabled           | 0            | [222464](https://beaconscan.com/sepolia/epoch/222464) | [364032](https://beaconscan.com/epoch/364032) |
+| deneb     | cancun    | ✅ enabled           | 0            | [132608](https://beaconscan.com/sepolia/epoch/132608) | [269568](https://beaconscan.com/epoch/269568) |
+| capella   | shanghai  | ✅ enabled           | 0            | [56832](https://beaconscan.com/sepolia/epoch/56832)   | [194048](https://beaconscan.com/epoch/194048) |
+| bellatrix | —         | ✅ enabled           | 0            | [100](https://beaconscan.com/sepolia/epoch/100)       | [144896](https://beaconscan.com/epoch/144896) |
+| altair    | —         | ✅ enabled           | 0            | [50](https://beaconscan.com/sepolia/epoch/50)         | [74240](https://beaconscan.com/epoch/74240)   |
 
 Checked against:
 
-- [ethereum-package a438d292270f](https://github.com/ethpandaops/ethereum-package/blob/a438d292270f4086ae9720adf2d287a1e58caa6a/src/package_io/input_parser.star)
-- [geth v1.17.10](https://github.com/ethereum/go-ethereum/blob/v1.17.10/params/config.go)
+- [ethereum-package 77cbfbb3f2c6](https://github.com/ethpandaops/ethereum-package/blob/77cbfbb3f2c6ea7642ef612b087f18673a956d68/src/package_io/input_parser.star)
+- [geth v1.17.11](https://github.com/ethereum/go-ethereum/blob/v1.17.11/params/config.go)
 - [lighthouse v8.3.3](https://github.com/sigp/lighthouse/blob/v8.3.3/common/eth2_network_config/built_in_network_configs/mainnet/config.yaml)
 
 Not enabled on devnet and not scheduled on testnet or mainnet: `heze`, `bpo_3`, `bpo_4`, `bpo_5`.
@@ -48,5 +49,5 @@ The OP Mainnet column is the first block at the activation time listed in that r
 Checked against:
 
 - [optimism-package main](https://github.com/agglayer/optimism-package/blob/main/src/l2/input_parser.star)
-- [op-node v1.21.0](https://github.com/ethereum-optimism/optimism/blob/op-node/v1.21.0/op-core/forks/forks.go)
-- [superchain-registry (op-deployer v0.10.0-cdk) 13907b9bc2b8](https://github.com/ethereum-optimism/superchain-registry/blob/13907b9bc2b8ac83b37c9c95883b5a4ef41cc6fb/superchain/configs/mainnet/op.toml)
+- [op-node v1.22.0](https://github.com/ethereum-optimism/optimism/blob/op-node/v1.22.0/op-core/forks/forks.go)
+- [superchain-registry (op-deployer v0.10.1-cdk) 13907b9bc2b8](https://github.com/ethereum-optimism/superchain-registry/blob/13907b9bc2b8ac83b37c9c95883b5a4ef41cc6fb/superchain/configs/mainnet/op.toml)

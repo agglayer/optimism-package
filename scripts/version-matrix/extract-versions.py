@@ -108,9 +108,9 @@ L1_IMAGES = {
 # CI tools pinned in mise.toml, keyed by mise tool name.
 MISE_TOOLS = {
     "just": ("just", "casey/just", ""),
-    "ubi:kurtosis-tech/kurtosis-cli-release-artifacts[exe=kurtosis]":
+    "github:kurtosis-tech/kurtosis-cli-release-artifacts":
         ("kurtosis", "kurtosis-tech/kurtosis", ""),
-    "ubi:leovct/kurtosis-test": ("kurtosis-test", "leovct/kurtosis-test", "v"),
+    "github:leovct/kurtosis-test": ("kurtosis-test", "leovct/kurtosis-test", "v"),
     "pipx:ethereum-optimism/kurtosis-lint": ("kurtosis-lint", "ethereum-optimism/kurtosis-lint", "v"),
     "yq": ("yq", "mikefarah/yq", "v"),
 }

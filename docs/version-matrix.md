@@ -14,21 +14,21 @@ The package runs the L1 with the ethereum-package default images. These are the 
 
 | Component  | Deployed version                                                         | Latest stable version                                                    | Status        |
 | ---------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------- |
-| geth       | [1.17.10](https://github.com/ethereum/go-ethereum/releases/tag/v1.17.10) | [1.17.10](https://github.com/ethereum/go-ethereum/releases/tag/v1.17.10) | ✅ up to date |
+| geth       | [1.17.11](https://github.com/ethereum/go-ethereum/releases/tag/v1.17.11) | [1.17.11](https://github.com/ethereum/go-ethereum/releases/tag/v1.17.11) | ✅ up to date |
 | lighthouse | [8.3.3](https://github.com/sigp/lighthouse/releases/tag/v8.3.3)          | [8.3.3](https://github.com/sigp/lighthouse/releases/tag/v8.3.3)          | ✅ up to date |
 
 ### L2
 
 What kurtosis-cdk deploys through this package: the default L2 clients, the services every chain gets and the deployer.
 
-| Component   | Deployed version                                                                             | Latest stable version                                                                    | Status        |
-| ----------- | -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ------------- |
-| op-batcher  | [1.19.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-batcher/v1.19.0)      | [1.19.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-batcher/v1.19.0)  | ✅ up to date |
-| op-deployer | [0.10.0-cdk](https://github.com/ethereum-optimism/optimism/releases/tag/op-deployer/v0.10.0) | [0.10.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-deployer/v0.10.0) | ✅ up to date |
-| op-node     | [1.21.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-node/v1.21.0)         | [1.21.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-node/v1.21.0)     | ✅ up to date |
-| op-proposer | [1.17.1](https://github.com/ethereum-optimism/optimism/releases/tag/op-proposer/v1.17.1)     | [1.17.1](https://github.com/ethereum-optimism/optimism/releases/tag/op-proposer/v1.17.1) | ✅ up to date |
-| op-reth     | [2.10.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-reth/v2.10.0)         | [2.10.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-reth/v2.10.0)     | ✅ up to date |
-| proxyd      | [4.38.0](https://github.com/ethereum-optimism/infra/releases/tag/proxyd/v4.38.0)             | [4.38.0](https://github.com/ethereum-optimism/infra/releases/tag/proxyd/v4.38.0)         | ✅ up to date |
+| Component   | Deployed version                                                                             | Latest stable version                                                                    | Status                                            |
+| ----------- | -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| op-batcher  | [1.19.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-batcher/v1.19.0)      | [1.19.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-batcher/v1.19.0)  | ✅ up to date                                     |
+| op-deployer | [0.10.1-cdk](https://github.com/ethereum-optimism/optimism/releases/tag/op-deployer/v0.10.1) | [0.10.2](https://github.com/ethereum-optimism/optimism/releases/tag/op-deployer/v0.10.2) | 📌 pinned — No `v0.10.2-cdk` image published yet. |
+| op-node     | [1.22.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-node/v1.22.0)         | [1.22.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-node/v1.22.0)     | ✅ up to date                                     |
+| op-proposer | [1.18.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-proposer/v1.18.0)     | [1.18.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-proposer/v1.18.0) | ✅ up to date                                     |
+| op-reth     | [2.11.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-reth/v2.11.0)         | [2.11.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-reth/v2.11.0)     | ✅ up to date                                     |
+| proxyd      | [4.40.1](https://github.com/ethereum-optimism/infra/releases/tag/proxyd/v4.40.1)             | [4.40.1](https://github.com/ethereum-optimism/infra/releases/tag/proxyd/v4.40.1)         | ✅ up to date                                     |
 
 ### Not tracked
 
@@ -87,7 +87,7 @@ External Kurtosis packages the package depends on. Versions are pinned in the [`
 
 | Package                                                                                    | Pinned version                                                                                                | Latest stable version                                                                                                | Status        |
 | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ------------- |
-| [github.com/ethpandaops/ethereum-package](https://github.com/ethpandaops/ethereum-package) | [a438d292270f](https://github.com/ethpandaops/ethereum-package/tree/a438d292270f4086ae9720adf2d287a1e58caa6a) | [HEAD (a438d292270f)](https://github.com/ethpandaops/ethereum-package/tree/a438d292270f4086ae9720adf2d287a1e58caa6a) | ✅ up to date |
+| [github.com/ethpandaops/ethereum-package](https://github.com/ethpandaops/ethereum-package) | [77cbfbb3f2c6](https://github.com/ethpandaops/ethereum-package/tree/77cbfbb3f2c6ea7642ef612b087f18673a956d68) | [HEAD (77cbfbb3f2c6)](https://github.com/ethpandaops/ethereum-package/tree/77cbfbb3f2c6ea7642ef612b087f18673a956d68) | ✅ up to date |
 
 ### Additional
 
