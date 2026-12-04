@@ -454,7 +454,9 @@ optimism_package:
         extra_params: []
 
         # Dispute game type to create via the configured DisputeGameFactory
-        game_type: 0
+        # One of 1 (PERMISSIONED_CANNON), 5 (SUPER_PERMISSIONED), 8 (CANNON_KONA), 9 (SUPER_CANNON_KONA) or 254 (FAST)
+        # OP Mainnet uses 9 with 5 as fallback, which needs an interop setup; single-chain devnets use 1
+        game_type: 1
 
         # Interval between submitting L2 output proposals
         proposal_internal: 10m

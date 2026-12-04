@@ -22,7 +22,7 @@ def test_proposer_input_parser_default_args(plan):
     _default_params = struct(
         enabled=True,
         extra_params=[],
-        game_type=0,
+        game_type=1,
         image="us-docker.pkg.dev/oplabs-tools-artifacts/images/op-proposer:v1.17.1",
         ports={
             _net.HTTP_PORT_NAME: _net.port(number=8560),
@@ -70,13 +70,24 @@ def test_proposer_input_parser_default_args(plan):
     )
 
 
+def test_proposer_input_parser_unsupported_game_type(plan):
+    expect.fails(
+        lambda: input_parser.parse(
+            {"game_type": 0},
+            _default_network_params,
+            _default_registry,
+        ),
+        "Invalid game_type 0 in proposer configuration for my-l2, must be one of",
+    )
+
+
 def test_proposer_input_parser_custom_params(plan):
     parsed = input_parser.parse(
         {
             "enabled": False,
             "image": "op-proposer:brightest",
             "extra_params": ["--hola"],
-            "game_type": 7,
+            "game_type": 8,
             "proposal_interval": "3h",
         },
         _default_network_params,
@@ -88,7 +99,7 @@ def test_proposer_input_parser_custom_params(plan):
         struct(
             enabled=False,
             extra_params=["--hola"],
-            game_type=7,
+            game_type=8,
             image="op-proposer:brightest",
             ports={
                 _net.HTTP_PORT_NAME: _net.port(number=8560),
