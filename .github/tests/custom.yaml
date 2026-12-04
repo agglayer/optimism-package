@@ -13,7 +13,7 @@ optimism_package:
 ethereum_package:
   participants:
     - el_type: geth
-      el_image: ethereum/client-go:v1.17.10
+      el_image: ethereum/client-go:v1.17.11
       el_extra_params:
         - --rpc.txfeecap=0 # op-deployer v0.9 deployments exceed the default 1 ETH per-tx fee cap
         - --rpc.gascap=1000000000 # deployments can exceed the default 50M eth_call gas cap
