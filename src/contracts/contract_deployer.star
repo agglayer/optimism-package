@@ -421,6 +421,30 @@ def deploy_contracts(
     )
 
     for chain in optimism_args.chains:
+        # op-deployer registers additional type-1 games with the permissionless
+        # FaultDisputeGame impl, which rejects the permissioned game args (BadExtraData).
+        # Point type 1 at the PermissionedDisputeGame impl, keeping the registered args.
+        plan.run_sh(
+            name="op-deployer-register-permissioned-game",
+            description="Register the PermissionedDisputeGame for game type 1",
+            image=utils.DEPLOYMENT_UTILS_IMAGE,
+            env_vars={"CHAIN_ID": str(chain.network_params.network_id)}
+            | l1_config_env_vars,
+            files={"/network-data": op_deployer_output.files_artifacts[0]},
+            run=" && ".join(
+                [
+                    "STATE=/network-data/state.json",
+                    "ID=$(printf '0x%064x' $CHAIN_ID)",
+                    "DGF=$(jq -r --arg id $ID '.opChainDeployments[] | select(.id == $id) | .DisputeGameFactoryProxy' $STATE)",
+                    "IMPL=$(jq -r .implementationsDeployment.PermissionedDisputeGameImpl $STATE)",
+                    "ARGS=$(cast call --rpc-url $L1_RPC_URL $DGF 'gameArgs(uint32)(bytes)' 1)",
+                    "KEY=$(jq -r .privateKey /network-data/l1ProxyAdmin-$CHAIN_ID.json)",
+                    "cast send --rpc-url $L1_RPC_URL --private-key $KEY --timeout 60 $DGF 'setImplementation(uint32,address,bytes)' 1 $IMPL $ARGS",
+                    "test $(cast call --rpc-url $L1_RPC_URL $DGF 'gameImpls(uint32)(address)' 1 | tr A-F a-f) = $IMPL",
+                ]
+            ),
+        )
+
         plan.run_sh(
             name="op-deployer-generate-chainspec",
             description="Generate chainspec",
