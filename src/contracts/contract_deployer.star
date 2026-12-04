@@ -192,9 +192,11 @@ def _build_chain_intent(
                 "systemConfigOwner": read_chain_cmd("systemConfigOwner", chain_id),
                 "unsafeBlockSigner": read_chain_cmd("sequencer", chain_id),
             },
+            # The pinned op-deployer registers no game by default: add the permissionless (0)
+            # and permissioned (1) cannon games, since op-proposer defaults to type 1.
             "dangerousAdditionalDisputeGames": [
                 {
-                    "respectedGameType": 0,
+                    "respectedGameType": game_type,
                     "faultGameAbsolutePrestate": absolute_prestate,
                     "faultGameMaxDepth": 73,
                     "faultGameSplitDepth": 30,
@@ -207,6 +209,7 @@ def _build_chain_intent(
                     "oracleChallengePeriodSeconds": 0,
                     "makeRespected": False,
                 }
+                for game_type in [0, 1]
             ],
             "dangerousAltDAConfig": {
                 "useAltDA": altda_args.use_altda,
