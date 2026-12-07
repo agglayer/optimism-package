@@ -38,7 +38,7 @@ The OP Mainnet column is the first block at the activation time listed in that r
 | Fork     | Devnet status                    | Devnet offset (s) | OP Mainnet block                                             |
 | -------- | -------------------------------- | ----------------- | ------------------------------------------------------------ |
 | interop  | ⏳ not supported yet             | —                 | —                                                            |
-| lagoon   | 💤 not enabled                   | —                 | —                                                            |
+| lagoon   | ✅ enabled — op-deployer default | 0                 | [162042212](https://optimistic.etherscan.io/block/162042212) |
 | karst    | ✅ enabled — op-deployer default | 0                 | [153963812](https://optimistic.etherscan.io/block/153963812) |
 | jovian   | ✅ enabled — op-deployer default | 0                 | [144546212](https://optimistic.etherscan.io/block/144546212) |
 | isthmus  | ✅ enabled — op-deployer default | 0                 | [135603812](https://optimistic.etherscan.io/block/135603812) |
@@ -50,4 +50,4 @@ Checked against:
 
 - [optimism-package main](https://github.com/agglayer/optimism-package/blob/main/src/l2/input_parser.star)
 - [op-node v1.22.0](https://github.com/ethereum-optimism/optimism/blob/op-node/v1.22.0/op-core/forks/forks.go)
-- [superchain-registry (op-deployer v0.10.1-cdk) 13907b9bc2b8](https://github.com/ethereum-optimism/superchain-registry/blob/13907b9bc2b8ac83b37c9c95883b5a4ef41cc6fb/superchain/configs/mainnet/op.toml)
+- [superchain-registry (op-deployer v0.10.2-cdk) bfeb4b01674d](https://github.com/ethereum-optimism/superchain-registry/blob/bfeb4b01674d38a4fb2e0347c1a3fee3560088dd/superchain/configs/mainnet/op.toml)

@@ -82,7 +82,6 @@ def test_build_superchain_roles(plan):
 
     expected = {
         "superchainGuardian": "`jq -r .address /network-data/l1ProxyAdmin-901.json`",
-        "protocolVersionsOwner": "`jq -r .address /network-data/l1ProxyAdmin-901.json`",
         "superchainProxyAdminOwner": "`jq -r .address /network-data/l1ProxyAdmin-901.json`",
         "challenger": "`jq -r .address /network-data/challenger-901.json`",
     }
@@ -194,8 +193,6 @@ def test_build_chain_intent(plan):
         )
     )
     chain_index = 0
-    absolute_prestate = "0xabc123"
-    vm_type = "CANNON"
     altda_args = struct(
         use_altda=False,
         da_commitment_type="keccak256",
@@ -206,7 +203,7 @@ def test_build_chain_intent(plan):
     hardfork_schedule = [("l2GenesisFjordTimeOffset", 100)]
 
     intent_chain = contract_deployer._build_chain_intent(
-        chain, absolute_prestate, vm_type, altda_args, hardfork_schedule
+        chain, altda_args, hardfork_schedule
     )
 
     expect.eq(intent_chain["deployOverrides"]["l2BlockTime"], 2)
@@ -220,18 +217,8 @@ def test_build_chain_intent(plan):
         intent_chain["roles"]["batcher"],
         "`jq -r .address /network-data/batcher-901.json`",
     )
-    expect.eq(
-        intent_chain["dangerousAdditionalDisputeGames"][0]["faultGameAbsolutePrestate"],
-        "0xabc123",
-    )
-    expect.eq(intent_chain["dangerousAdditionalDisputeGames"][0]["vmType"], "CANNON")
-    expect.eq(
-        [
-            g["respectedGameType"]
-            for g in intent_chain["dangerousAdditionalDisputeGames"]
-        ],
-        [0, 1],
-    )
+    # op-deployer v0.10.2 rejects CANNON and PERMISSIONED_CANNON additional games.
+    expect.eq("dangerousAdditionalDisputeGames" in intent_chain, False)
     expect.eq(intent_chain["dangerousAltDAConfig"]["useAltDA"], False)
 
 
@@ -242,8 +229,6 @@ def test_build_chain_intent_no_hardforks(plan):
         )
     )
     chain_index = 1
-    absolute_prestate = ""
-    vm_type = "ASTERISC"
     altda_args = struct(
         use_altda=True,
         da_commitment_type="generic",
@@ -254,12 +239,11 @@ def test_build_chain_intent_no_hardforks(plan):
     hardfork_schedule = []
 
     intent_chain = contract_deployer._build_chain_intent(
-        chain, absolute_prestate, vm_type, altda_args, hardfork_schedule
+        chain, altda_args, hardfork_schedule
     )
 
     expect.eq(intent_chain["deployOverrides"]["l2BlockTime"], 1)
     expect.eq(intent_chain["deployOverrides"]["fundDevAccounts"], False)
-    expect.eq(intent_chain["dangerousAdditionalDisputeGames"][0]["vmType"], "ASTERISC")
     expect.eq(intent_chain["dangerousAltDAConfig"]["useAltDA"], True)
     expect.eq(intent_chain["dangerousAltDAConfig"]["daCommitmentType"], "generic")
 
@@ -383,15 +367,7 @@ def test_build_deployment_intent_with_interop_and_prestate(plan):
     # Test chain intent configuration
     expect.eq(intent["chains"][0]["deployOverrides"]["l2BlockTime"], 2)
     expect.eq(intent["chains"][0]["deployOverrides"]["fundDevAccounts"], True)
-    expect.eq(
-        intent["chains"][0]["dangerousAdditionalDisputeGames"][0]["vmType"], "ASTERISC"
-    )
-    expect.eq(
-        intent["chains"][0]["dangerousAdditionalDisputeGames"][0][
-            "faultGameAbsolutePrestate"
-        ],
-        "0x123",
-    )
+    expect.eq("dangerousAdditionalDisputeGames" in intent["chains"][0], False)
     expect.eq(intent["chains"][1]["dangerousAltDAConfig"]["useAltDA"], True)
     expect.eq(
         intent["chains"][1]["dangerousAltDAConfig"]["daCommitmentType"], "generic"

@@ -72,7 +72,7 @@ _DEFAULT_IMAGES = {
     # Conductor
     OP_CONDUCTOR: "us-docker.pkg.dev/oplabs-tools-artifacts/images/op-conductor:v0.9.6",
     # deployer
-    OP_DEPLOYER: "europe-west2-docker.pkg.dev/prj-polygonlabs-devtools-dev/public/op-deployer:v0.10.1-cdk",
+    OP_DEPLOYER: "europe-west2-docker.pkg.dev/prj-polygonlabs-devtools-dev/public/op-deployer:v0.10.2-cdk",
     # Faucet
     OP_FAUCET: "us-docker.pkg.dev/oplabs-tools-artifacts/images/op-faucet:develop",
     # conductor-ops
@@ -80,7 +80,7 @@ _DEFAULT_IMAGES = {
     # Interop Monitor
     OP_INTEROP_MON: "us-docker.pkg.dev/oplabs-tools-artifacts/images/op-interop-mon:v0.1.0",
     # Proxyd
-    PROXYD: "us-docker.pkg.dev/oplabs-tools-artifacts/images/proxyd:v4.40.1",
+    PROXYD: "us-docker.pkg.dev/oplabs-tools-artifacts/images/proxyd:v4.42.0",
     # Sidecar
     ROLLUP_BOOST: "flashbots/rollup-boost:v0.7.17",
     # DA Server

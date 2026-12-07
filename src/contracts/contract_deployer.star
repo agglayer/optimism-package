@@ -8,7 +8,6 @@ FUND_SCRIPT_FILEPATH = "../../static_files/scripts"
 
 utils = import_module("../util.star")
 _constants = import_module("../package_io/constants.star")
-_filter = import_module("../util/filter.star")
 
 DEFAULT_SP1_VERIFIER = _constants.MOCK_SP1_VERIFIER_ADDRESS
 
@@ -118,7 +117,6 @@ def _build_superchain_roles(primary_chain_id):
     """
     return {
         "superchainGuardian": read_chain_cmd("l1ProxyAdmin", primary_chain_id),
-        "protocolVersionsOwner": read_chain_cmd("l1ProxyAdmin", primary_chain_id),
         "superchainProxyAdminOwner": read_chain_cmd("l1ProxyAdmin", primary_chain_id),
         "challenger": read_chain_cmd("challenger", primary_chain_id),
     }
@@ -150,15 +148,11 @@ def _build_global_deploy_overrides(optimism_args):
     return absolute_prestate, global_overrides
 
 
-def _build_chain_intent(
-    chain, absolute_prestate, vm_type, altda_args, hardfork_schedule
-):
+def _build_chain_intent(chain, altda_args, hardfork_schedule):
     """Build intent configuration for a single chain.
 
     Args:
         chain: Chain configuration
-        absolute_prestate: Fault game absolute prestate value
-        vm_type: VM type for dispute games
         altda_args: Alternative DA configuration
         hardfork_schedule: List of hardfork activation schedules
 
@@ -192,25 +186,6 @@ def _build_chain_intent(
                 "systemConfigOwner": read_chain_cmd("systemConfigOwner", chain_id),
                 "unsafeBlockSigner": read_chain_cmd("sequencer", chain_id),
             },
-            # The pinned op-deployer registers no game by default: add the permissionless (0)
-            # and permissioned (1) cannon games, since op-proposer defaults to type 1.
-            "dangerousAdditionalDisputeGames": [
-                {
-                    "respectedGameType": game_type,
-                    "faultGameAbsolutePrestate": absolute_prestate,
-                    "faultGameMaxDepth": 73,
-                    "faultGameSplitDepth": 30,
-                    "faultGameClockExtension": 10800,
-                    "faultGameMaxClockDuration": 302400,
-                    "dangerouslyAllowCustomDisputeParameters": True,
-                    "vmType": vm_type,
-                    "useCustomOracle": False,
-                    "oracleMinProposalSize": 0,
-                    "oracleChallengePeriodSeconds": 0,
-                    "makeRespected": False,
-                }
-                for game_type in [0, 1]
-            ],
             "dangerousAltDAConfig": {
                 "useAltDA": altda_args.use_altda,
                 "daCommitmentType": altda_args.da_commitment_type,
@@ -254,18 +229,13 @@ def _build_deployment_intent(
         "chains": [],
     }
 
-    absolute_prestate, global_overrides = _build_global_deploy_overrides(optimism_args)
+    _, global_overrides = _build_global_deploy_overrides(optimism_args)
     if global_overrides:
         intent["globalDeployOverrides"] = global_overrides
 
-    overrides = _filter.remove_none(optimism_args.op_contract_deployer_params.overrides)
-    vm_type = overrides.get("vmType", "CANNON")
-
     for _, chain in enumerate(optimism_args.chains):
         hardfork_schedule = _build_hardfork_schedule(chain)
-        chain_intent = _build_chain_intent(
-            chain, absolute_prestate, vm_type, altda_args, hardfork_schedule
-        )
+        chain_intent = _build_chain_intent(chain, altda_args, hardfork_schedule)
         intent["chains"].append(chain_intent)
 
     return intent
