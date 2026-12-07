@@ -118,7 +118,6 @@ def _build_superchain_roles(primary_chain_id):
     """
     return {
         "superchainGuardian": read_chain_cmd("l1ProxyAdmin", primary_chain_id),
-        "protocolVersionsOwner": read_chain_cmd("l1ProxyAdmin", primary_chain_id),
         "superchainProxyAdminOwner": read_chain_cmd("l1ProxyAdmin", primary_chain_id),
         "challenger": read_chain_cmd("challenger", primary_chain_id),
     }
@@ -204,9 +203,6 @@ def _build_chain_intent(
                     "faultGameMaxClockDuration": 302400,
                     "dangerouslyAllowCustomDisputeParameters": True,
                     "vmType": vm_type,
-                    "useCustomOracle": False,
-                    "oracleMinProposalSize": 0,
-                    "oracleChallengePeriodSeconds": 0,
                     "makeRespected": False,
                 }
                 for game_type in [0, 1]

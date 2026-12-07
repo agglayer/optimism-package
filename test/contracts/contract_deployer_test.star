@@ -82,7 +82,6 @@ def test_build_superchain_roles(plan):
 
     expected = {
         "superchainGuardian": "`jq -r .address /network-data/l1ProxyAdmin-901.json`",
-        "protocolVersionsOwner": "`jq -r .address /network-data/l1ProxyAdmin-901.json`",
         "superchainProxyAdminOwner": "`jq -r .address /network-data/l1ProxyAdmin-901.json`",
         "challenger": "`jq -r .address /network-data/challenger-901.json`",
     }
