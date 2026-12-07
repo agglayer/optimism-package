@@ -21,14 +21,14 @@ The package runs the L1 with the ethereum-package default images. These are the 
 
 What kurtosis-cdk deploys through this package: the default L2 clients, the services every chain gets and the deployer.
 
-| Component   | Deployed version                                                                             | Latest stable version                                                                    | Status                                            |
-| ----------- | -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| op-batcher  | [1.19.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-batcher/v1.19.0)      | [1.19.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-batcher/v1.19.0)  | ✅ up to date                                     |
-| op-deployer | [0.10.1-cdk](https://github.com/ethereum-optimism/optimism/releases/tag/op-deployer/v0.10.1) | [0.10.2](https://github.com/ethereum-optimism/optimism/releases/tag/op-deployer/v0.10.2) | 📌 pinned — No `v0.10.2-cdk` image published yet. |
-| op-node     | [1.22.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-node/v1.22.0)         | [1.22.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-node/v1.22.0)     | ✅ up to date                                     |
-| op-proposer | [1.18.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-proposer/v1.18.0)     | [1.18.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-proposer/v1.18.0) | ✅ up to date                                     |
-| op-reth     | [2.11.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-reth/v2.11.0)         | [2.11.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-reth/v2.11.0)     | ✅ up to date                                     |
-| proxyd      | [4.40.1](https://github.com/ethereum-optimism/infra/releases/tag/proxyd/v4.40.1)             | [4.40.1](https://github.com/ethereum-optimism/infra/releases/tag/proxyd/v4.40.1)         | ✅ up to date                                     |
+| Component   | Deployed version                                                                             | Latest stable version                                                                    | Status        |
+| ----------- | -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ------------- |
+| op-batcher  | [1.19.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-batcher/v1.19.0)      | [1.19.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-batcher/v1.19.0)  | ✅ up to date |
+| op-deployer | [0.10.2-cdk](https://github.com/ethereum-optimism/optimism/releases/tag/op-deployer/v0.10.2) | [0.10.2](https://github.com/ethereum-optimism/optimism/releases/tag/op-deployer/v0.10.2) | ✅ up to date |
+| op-node     | [1.22.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-node/v1.22.0)         | [1.22.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-node/v1.22.0)     | ✅ up to date |
+| op-proposer | [1.18.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-proposer/v1.18.0)     | [1.18.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-proposer/v1.18.0) | ✅ up to date |
+| op-reth     | [2.11.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-reth/v2.11.0)         | [2.11.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-reth/v2.11.0)     | ✅ up to date |
+| proxyd      | [4.42.0](https://github.com/ethereum-optimism/infra/releases/tag/proxyd/v4.42.0)             | [4.42.0](https://github.com/ethereum-optimism/infra/releases/tag/proxyd/v4.42.0)         | ✅ up to date |
 
 ### Not tracked
 
