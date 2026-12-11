@@ -23,11 +23,11 @@ What kurtosis-cdk deploys through this package: the default L2 clients, the serv
 
 | Component   | Deployed version                                                                             | Latest stable version                                                                    | Status        |
 | ----------- | -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ------------- |
-| op-batcher  | [1.19.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-batcher/v1.19.0)      | [1.19.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-batcher/v1.19.0)  | ✅ up to date |
+| op-batcher  | [1.19.1](https://github.com/ethereum-optimism/optimism/releases/tag/op-batcher/v1.19.1)      | [1.19.1](https://github.com/ethereum-optimism/optimism/releases/tag/op-batcher/v1.19.1)  | ✅ up to date |
 | op-deployer | [0.10.2-cdk](https://github.com/ethereum-optimism/optimism/releases/tag/op-deployer/v0.10.2) | [0.10.2](https://github.com/ethereum-optimism/optimism/releases/tag/op-deployer/v0.10.2) | ✅ up to date |
 | op-node     | [1.22.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-node/v1.22.0)         | [1.22.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-node/v1.22.0)     | ✅ up to date |
 | op-proposer | [1.18.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-proposer/v1.18.0)     | [1.18.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-proposer/v1.18.0) | ✅ up to date |
-| op-reth     | [2.11.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-reth/v2.11.0)         | [2.11.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-reth/v2.11.0)     | ✅ up to date |
+| op-reth     | [2.12.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-reth/v2.12.0)         | [2.12.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-reth/v2.12.0)     | ✅ up to date |
 | proxyd      | [4.42.0](https://github.com/ethereum-optimism/infra/releases/tag/proxyd/v4.42.0)             | [4.42.0](https://github.com/ethereum-optimism/infra/releases/tag/proxyd/v4.42.0)         | ✅ up to date |
 
 ### Not tracked
@@ -87,7 +87,7 @@ External Kurtosis packages the package depends on. Versions are pinned in the [`
 
 | Package                                                                                    | Pinned version                                                                                                | Latest stable version                                                                                                | Status        |
 | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ------------- |
-| [github.com/ethpandaops/ethereum-package](https://github.com/ethpandaops/ethereum-package) | [77cbfbb3f2c6](https://github.com/ethpandaops/ethereum-package/tree/77cbfbb3f2c6ea7642ef612b087f18673a956d68) | [HEAD (77cbfbb3f2c6)](https://github.com/ethpandaops/ethereum-package/tree/77cbfbb3f2c6ea7642ef612b087f18673a956d68) | ✅ up to date |
+| [github.com/ethpandaops/ethereum-package](https://github.com/ethpandaops/ethereum-package) | [58ea169e1146](https://github.com/ethpandaops/ethereum-package/tree/58ea169e11461dc5bfd4a91bb03dce2873e252a1) | [HEAD (58ea169e1146)](https://github.com/ethpandaops/ethereum-package/tree/58ea169e11461dc5bfd4a91bb03dce2873e252a1) | ✅ up to date |
 
 ### Additional
 

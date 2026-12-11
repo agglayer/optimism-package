@@ -50,7 +50,7 @@ OP_BLOCKSCOUT_VERIFIER = "op-blockscout-verifier"
 _DEFAULT_IMAGES = {
     # EL images
     OP_GETH: "us-docker.pkg.dev/oplabs-tools-artifacts/images/op-geth:v1.101702.2",
-    OP_RETH: "us-docker.pkg.dev/oplabs-tools-artifacts/images/op-reth:v2.11.0",
+    OP_RETH: "us-docker.pkg.dev/oplabs-tools-artifacts/images/op-reth:v2.12.0",
     OP_ERIGON: "testinprod/op-erigon:v2.61.3-0.9.5",
     OP_NETHERMIND: "nethermind/nethermind:1.32.4",
     OP_BESU: "ghcr.io/optimism-java/op-besu:v0.2.2",
@@ -60,7 +60,7 @@ _DEFAULT_IMAGES = {
     KONA_NODE: "us-docker.pkg.dev/oplabs-tools-artifacts/images/kona-node:v1.10.0",
     HILDR: "ghcr.io/optimism-java/hildr:v0.4.5",
     # Batching
-    OP_BATCHER: "us-docker.pkg.dev/oplabs-tools-artifacts/images/op-batcher:v1.19.0",
+    OP_BATCHER: "us-docker.pkg.dev/oplabs-tools-artifacts/images/op-batcher:v1.19.1",
     # Challenger
     OP_CHALLENGER: "us-docker.pkg.dev/oplabs-tools-artifacts/images/op-challenger:v1.11.0",
     # op-supervisor
