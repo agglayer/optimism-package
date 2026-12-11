@@ -251,8 +251,9 @@ class VersionMatrixExtractor:
 
     @staticmethod
     def _tag_from_image(image: str) -> str:
-        """The tag of a Docker image reference."""
-        name = image.rsplit("/", 1)[-1]
+        """The tag of a Docker image reference. A digest (`@sha256:...`) is not
+        a tag, so a digest-only reference reads as `latest`."""
+        name = image.split("@", 1)[0].rsplit("/", 1)[-1]
         return name.rsplit(":", 1)[-1] if ":" in name else "latest"
 
     @classmethod
@@ -267,7 +268,8 @@ class VersionMatrixExtractor:
         """Whether `tag` exists for the repository of `image`, read anonymously
         from its registry (Docker Registry v2 API). None if the registry could
         not be asked."""
-        name = image.rsplit(":", 1)[0] if ":" in image.rsplit("/", 1)[-1] else image
+        name = image.split("@", 1)[0]
+        name = name.rsplit(":", 1)[0] if ":" in name.rsplit("/", 1)[-1] else name
         host, _, repository = name.partition("/")
         if "." not in host:
             # Docker Hub: `nethermind/nethermind`, or `library/<name>` for official images.
@@ -343,30 +345,34 @@ class VersionMatrixExtractor:
                 return self._strip_tag_prefix(tag, tag_prefix)
 
         # Some repos publish prereleases as "latest", or never cut releases at
-        # all; fall back to the newest stable tag.
-        tags = self._github_get(f"repos/{repo}/tags?per_page=100")
-        if isinstance(tags, list):
-            for tag in tags:
-                name = tag.get("name", "")
-                if name and not self._is_prerelease(name):
-                    return self._strip_tag_prefix(name, tag_prefix)
-
+        # all; fall back to the highest stable tag.
+        tag = self._get_highest_stable_tag(repo, "")
+        if tag:
+            return self._strip_tag_prefix(tag, tag_prefix)
         print(f"No stable release or tag found for {repo}.")
         return None
 
     def _get_latest_prefixed_version(self, repo: str, tag_prefix: str) -> Optional[str]:
         """Highest stable `<prefix><version>` tag of a monorepo."""
-        # This endpoint returns every matching ref at once and ignores paging.
-        refs = self._github_get(f"repos/{repo}/git/matching-refs/tags/{tag_prefix}")
-        versions = []
-        for ref in refs if isinstance(refs, list) else []:
-            version = ref["ref"].removeprefix(f"refs/tags/{tag_prefix}")
-            if not self._is_prerelease(version) and self._version_key(version):
-                versions.append(version)
-        if not versions:
+        tag = self._get_highest_stable_tag(repo, tag_prefix)
+        if not tag:
             print(f"No stable {tag_prefix} tag found for {repo}.")
             return None
-        return max(versions, key=self._version_key)
+        return tag.removeprefix(tag_prefix)
+
+    def _get_highest_stable_tag(self, repo: str, tag_prefix: str) -> Optional[str]:
+        """Highest stable `<prefix><version>` tag, by version. The tags list API
+        sorts by name, not version, so its first entry is not the newest."""
+        # This endpoint returns every matching ref at once and ignores paging.
+        refs = self._github_get(f"repos/{repo}/git/matching-refs/tags/{tag_prefix}")
+        tags = [ref["ref"].removeprefix("refs/tags/") for ref in refs or []]
+        # Only bare numbers are stable: upstream tags carry one-off suffixes
+        # (`-synctest.0`, `-allowlist`, `+l2-rev-share`) that no prerelease list
+        # keeps up with, and `_version_key` would read them as the release.
+        stable = [tag for tag in tags
+                  if re.fullmatch(r"v?\d+(?:[.-]\d+)*", tag.removeprefix(tag_prefix))]
+        return max(stable, key=lambda tag: self._version_key(
+            tag.removeprefix(tag_prefix))) if stable else None
 
     @staticmethod
     def _strip_tag_prefix(tag: str, tag_prefix: str) -> str:
@@ -519,11 +525,9 @@ class VersionMatrixExtractor:
         if release and release.get("tag_name"):
             return release["tag_name"], (release.get("published_at") or "")[:10] or None
 
-        tags = self._github_get(f"repos/{repo}/tags?per_page=1")
-        if isinstance(tags, list) and tags:
-            tag_name = tags[0].get("name")
-            if tag_name:
-                return tag_name, self._get_ref_date(repo, tag_name)
+        tag_name = self._get_highest_stable_tag(repo, "")
+        if tag_name:
+            return tag_name, self._get_ref_date(repo, tag_name)
 
         print(f"No releases or tags found for {repo}.")
         return None, None
@@ -547,7 +551,8 @@ class VersionMatrixExtractor:
         if pin[:12] == head_version[:12]:
             return STATUS_MATCHES, None
 
-        comparison = self._github_get(f"repos/{repo}/compare/{head_version}...{pin}")
+        comparison = self._github_get(f"repos/{repo}/compare/{head_version}...{pin}",
+                                       allow_missing=True)
         if comparison:
             behind_by = comparison.get("behind_by", 0)
             if behind_by > 0:
@@ -594,7 +599,8 @@ class VersionMatrixExtractor:
         # For a commit pin, ask GitHub where it sits relative to the latest
         # release. Comparing raw dates would be wrong: a commit can be authored
         # after a release was published while still being an ancestor of it.
-        comparison = self._github_get(f"repos/{repo}/compare/{latest_version}...{pin}")
+        comparison = self._github_get(f"repos/{repo}/compare/{latest_version}...{pin}",
+                                       allow_missing=True)
         if comparison:
             behind_by = comparison.get("behind_by", 0)
             ahead_by = comparison.get("ahead_by", 0)
@@ -618,24 +624,23 @@ class VersionMatrixExtractor:
 
     @staticmethod
     def _github_get(path: str, allow_missing: bool = False):
-        """GET a GitHub API path, returning parsed JSON or None.
+        """GET a GitHub API path and return its parsed JSON.
 
-        Set allow_missing for endpoints where a 404 is a legitimate answer
-        rather than a failure — a repo that has never cut a release returns 404
-        from /releases/latest, and logging that as an error is just noise.
+        Set allow_missing for endpoints where a missing object is a legitimate
+        answer rather than a failure: a repo that has never cut a release
+        returns 404 from /releases/latest, and commits/<ref> returns 422 for a
+        ref spelling that does not exist. That call then returns None. Any other error
+        raises: a rate limit or an outage read as "no data" would write N/A
+        rows, or a "behind" status, and set off a bump PR.
         """
-        try:
-            response = requests.get(
-                f"https://api.github.com/{path}", timeout=10,
-                headers={"Authorization": f'token {os.getenv("GITHUB_TOKEN")}'})
-            if response.status_code == 200:
-                return response.json()
-            if response.status_code == 404 and allow_missing:
-                return None
-            print(f"Error fetching {path}: {response.status_code}")
-        except Exception as e:
-            print(f"Error fetching {path}: {e}")
-        return None
+        response = requests.get(
+            f"https://api.github.com/{path}", timeout=10,
+            headers={"Authorization": f'token {os.getenv("GITHUB_TOKEN")}'})
+        if response.status_code in (404, 422) and allow_missing:
+            return None
+        if response.status_code != 200:
+            raise RuntimeError(f"GitHub API {path}: HTTP {response.status_code}")
+        return response.json()
 
     # --- matrix ------------------------------------------------------------
 
