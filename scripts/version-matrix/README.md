@@ -114,7 +114,9 @@ fetch fails the script instead of rendering a fork as unsupported.
 Fork rows never use 🚨, so the bump workflow leaves them alone: enabling a fork
 is a decision, not a version bump. The L1 code is shared with the copies of
 `hard_forks.py` in kurtosis-pos and kurtosis-cdk: keep them in sync. A new L1
-fork needs its EL name in `L1_EL_FORKS`, or its geth column reads `—`.
+fork needs its EL name in `L1_EL_FORKS`, or its geth column reads `—`. EIP
+feature forks (`eip8483_fork_epoch`) are devnet-only experiments, not named
+forks, and are left out.
 
 ## Adding an image
 
