@@ -32,6 +32,11 @@ jobs:
       - name: Verify external package pins
         run: python3 scripts/version-matrix/verify-package-pins.py
 
+      - name: Test the version matrix script
+        run: |
+          pip install -r scripts/version-matrix/requirements.txt
+          python3 -m unittest discover scripts/version-matrix
+
   shellcheck:
     runs-on: ubuntu-latest
     timeout-minutes: 5
