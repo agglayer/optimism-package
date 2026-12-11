@@ -93,7 +93,7 @@ support:
 
 | Domain   | Devnet schedule                                                                              | Checked against                                                              |
 | -------- | -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| L1       | ethereum-package `minimal` preset defaults, overridden in `.github/tests/custom.yaml`        | geth `params/config.go`, lighthouse built-in mainnet `config.yaml`           |
+| L1       | ethereum-package `minimal` preset defaults, overridden in `.github/tests/custom.yaml`        | geth `params/config.go`, lighthouse built-in mainnet and sepolia configs     |
 | OP Stack | the `<fork>_time_offset` defaults of `_DEFAULT_NETWORK_PARAMS` in `src/l2/input_parser.star` | op-node `op-core/forks/forks.go`, the superchain registry op-deployer embeds |
 
 Upstream files are read at the refs this repo pins (image tags, the `kurtosis.yml`
@@ -128,7 +128,10 @@ deliberate: a new image should not be able to slip in untracked.
   only ones kept up to date. Maps the registry ID to `(org/repo, tag prefix)`.
   Monorepo prefixes such as `op-node/v` are resolved from the repo's tag refs,
   the highest stable one winning; `v` and `""` use the latest release, falling
-  back to tags.
+  back to the highest stable tag. A tag is stable only when its version is bare
+  numbers: upstream tags such as `-synctest.0` or `-allowlist` are not releases.
+  A GitHub API error other than an expected 404 fails the script, so a rate
+  limit never turns into `N/A` rows or a bump PR.
 - `SKIPPED_IMAGES`: every other image. They are listed on the page as "Not
   tracked".
 
