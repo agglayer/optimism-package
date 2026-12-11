@@ -626,16 +626,17 @@ class VersionMatrixExtractor:
     def _github_get(path: str, allow_missing: bool = False):
         """GET a GitHub API path and return its parsed JSON.
 
-        Set allow_missing for endpoints where a 404 is a legitimate answer
-        rather than a failure: a repo that has never cut a release returns 404
-        from /releases/latest, and that call then returns None. Any other error
+        Set allow_missing for endpoints where a missing object is a legitimate
+        answer rather than a failure: a repo that has never cut a release
+        returns 404 from /releases/latest, and commits/<ref> returns 422 for a
+        ref spelling that does not exist. That call then returns None. Any other error
         raises: a rate limit or an outage read as "no data" would write N/A
         rows, or a "behind" status, and set off a bump PR.
         """
         response = requests.get(
             f"https://api.github.com/{path}", timeout=10,
             headers={"Authorization": f'token {os.getenv("GITHUB_TOKEN")}'})
-        if response.status_code == 404 and allow_missing:
+        if response.status_code in (404, 422) and allow_missing:
             return None
         if response.status_code != 200:
             raise RuntimeError(f"GitHub API {path}: HTTP {response.status_code}")
