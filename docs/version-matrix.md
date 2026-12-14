@@ -28,7 +28,7 @@ What kurtosis-cdk deploys through this package: the default L2 clients, the serv
 | op-node     | [1.22.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-node/v1.22.0)         | [1.22.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-node/v1.22.0)     | ✅ up to date |
 | op-proposer | [1.18.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-proposer/v1.18.0)     | [1.18.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-proposer/v1.18.0) | ✅ up to date |
 | op-reth     | [2.12.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-reth/v2.12.0)         | [2.12.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-reth/v2.12.0)     | ✅ up to date |
-| proxyd      | [4.42.0](https://github.com/ethereum-optimism/infra/releases/tag/proxyd/v4.42.0)             | [4.42.0](https://github.com/ethereum-optimism/infra/releases/tag/proxyd/v4.42.0)         | ✅ up to date |
+| proxyd      | [4.43.0](https://github.com/ethereum-optimism/infra/releases/tag/proxyd/v4.43.0)             | [4.43.0](https://github.com/ethereum-optimism/infra/releases/tag/proxyd/v4.43.0)         | ✅ up to date |
 
 ### Not tracked
 
@@ -77,7 +77,7 @@ Tools pinned in [`mise.toml`](https://github.com/agglayer/optimism-package/blob/
 | kurtosis      | [1.23.0](https://github.com/kurtosis-tech/kurtosis/releases/tag/1.23.0)         | [1.23.0](https://github.com/kurtosis-tech/kurtosis/releases/tag/1.23.0)         | ✅ up to date |
 | kurtosis-lint | [0.0.7](https://github.com/ethereum-optimism/kurtosis-lint/releases/tag/v0.0.7) | [0.0.7](https://github.com/ethereum-optimism/kurtosis-lint/releases/tag/v0.0.7) | ✅ up to date |
 | kurtosis-test | [0.0.11](https://github.com/leovct/kurtosis-test/releases/tag/v0.0.11)          | [0.0.11](https://github.com/leovct/kurtosis-test/releases/tag/v0.0.11)          | ✅ up to date |
-| yq            | [4.54.3](https://github.com/mikefarah/yq/releases/tag/v4.54.3)                  | [4.54.3](https://github.com/mikefarah/yq/releases/tag/v4.54.3)                  | ✅ up to date |
+| yq            | [4.55.1](https://github.com/mikefarah/yq/releases/tag/v4.55.1)                  | [4.55.1](https://github.com/mikefarah/yq/releases/tag/v4.55.1)                  | ✅ up to date |
 
 ## Kurtosis packages
 
