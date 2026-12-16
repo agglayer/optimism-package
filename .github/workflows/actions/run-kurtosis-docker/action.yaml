@@ -13,13 +13,17 @@ runs:
   steps:
     - name: Create enclave ${{ inputs.enclave }}
       shell: bash
-      run: kurtosis enclave add --name ${{ inputs.enclave }}
+      env:
+        ENCLAVE: ${{ inputs.enclave }}
+      run: kurtosis enclave add --name "$ENCLAVE"
 
     - name: Upload the predeployed_allocs.json file
       shell: bash
+      env:
+        ENCLAVE: ${{ inputs.enclave }}
       run: |
         echo '{}' > predeployed_allocs.json # dummy file
-        kurtosis files upload --name predeployed_allocs.json ${{ inputs.enclave }} ./predeployed_allocs.json
+        kurtosis files upload --name predeployed_allocs.json "$ENCLAVE" ./predeployed_allocs.json
 
     - name: Create a custom version of the op-node (only for custom-antithesis.yaml)
       shell: bash
@@ -30,16 +34,23 @@ runs:
 
     - name: Start enclave ${{ inputs.enclave }}
       shell: bash
-      run: kurtosis run . ${{ inputs.args-file && format('--args-file={0}', inputs.args-file) || '' }} --enclave=${{ inputs.enclave }} --verbosity detailed
+      env:
+        ARGS_FILE: ${{ inputs.args-file }}
+        ENCLAVE: ${{ inputs.enclave }}
+      run: kurtosis run . ${ARGS_FILE:+"--args-file=$ARGS_FILE"} --enclave="$ENCLAVE" --verbosity detailed
 
     - name: Assert that clients advance
       shell: bash
-      run: ./.github/scripts/kurtosis-check-block-progression.sh ${{ inputs.enclave }}
+      env:
+        ENCLAVE: ${{ inputs.enclave }}
+      run: ./.github/scripts/kurtosis-check-block-progression.sh "$ENCLAVE"
 
     - name: Dump kurtosis logs to console
       shell: bash
       if: ${{ always() }}
-      run: ./.github/scripts/kurtosis-dump-logs.sh ${{ inputs.enclave }}
+      env:
+        ENCLAVE: ${{ inputs.enclave }}
+      run: ./.github/scripts/kurtosis-dump-logs.sh "$ENCLAVE"
 
     - name: Dump kurtosis logs to artifacts
       shell: bash
@@ -50,11 +61,13 @@ runs:
       if: ${{ always() }}
       shell: bash
       id: create-artifact-key
-      run: echo "artifact-key=$(echo "${{ inputs.args-file || 'no-args' }}" | tr '/.' '__')" >> $GITHUB_OUTPUT
+      env:
+        ARGS_FILE: ${{ inputs.args-file || 'no-args' }}
+      run: echo "artifact-key=$(echo "$ARGS_FILE" | tr '/.' '__')" >> "$GITHUB_OUTPUT"
 
     - name: Store kurtosis logs
       if: ${{ always() }}
-      uses: actions/upload-artifact@v7.0.2
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
         name: kurtosis-dump-${{ inputs.enclave }}-${{ steps.create-artifact-key.outputs.artifact-key }}
         path: ./.kurtosis-dump/enclaves/

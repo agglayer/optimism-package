@@ -16,13 +16,13 @@ jobs:
   lint:
     permissions:
       contents: read
-    uses: 0xPolygon/kurtosis-workflows/.github/workflows/lint.yml@d9bb850e47a456b6519c1ba12ee9fbd32f21fe34 # v0.1.5
+    uses: 0xPolygon/kurtosis-workflows/.github/workflows/lint.yml@f8ed58e0fe06fa745ed8c9a81c06bb786924bfa8 # v0.1.6
 
   package-pins:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -41,7 +41,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -54,7 +54,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 

@@ -895,21 +895,22 @@ lists every page.
 
 ## Contributing
 
-If you have made changes and would like to submit a PR, test locally and make sure to run `lint` on your changes
+If you have made changes and would like to submit a PR, test locally and make sure to run `lint` on your changes. CI runs the same `just lint` (the `kurtosis lint` style check and `kurtosis-lint`); `just fix-style` applies the formatting.
 
 ```shell
-kurtosis lint --format .
+just fix-style
+just lint
 ```
 
 ### Testing
 
 #### Unit tests
 
-We are using [`kurtosis-test`](https://github.com/ethereum-optimism/kurtosis-test) to run a set of unit tests against the starlark code:
+We are using [`kurtosis-test`](https://github.com/leovct/kurtosis-test), the release `mise.toml` pins, to run a set of unit tests against the starlark code:
 
 ```shell
-# To run all unit tests
-kurtosis-test .
+# To run all unit tests, as CI does
+just test
 ```
 
 The tests can be found in `*_test.star` scripts located in the `test` directory.

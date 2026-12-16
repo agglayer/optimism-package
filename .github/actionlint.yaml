@@ -1,0 +1,7 @@
+# The composite actions under .github/workflows/actions/ are action metadata, not
+# workflows: actionlint reads every YAML file under .github/workflows/ as a workflow
+# and reports their missing `on` and `jobs` keys. zizmor checks them as actions.
+paths:
+  .github/workflows/actions/**/*.yaml:
+    ignore:
+      - .*
