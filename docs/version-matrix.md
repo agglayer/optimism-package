@@ -28,7 +28,7 @@ What kurtosis-cdk deploys through this package: the default L2 clients, the serv
 | op-node     | [1.22.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-node/v1.22.0)         | [1.22.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-node/v1.22.0)     | ✅ up to date |
 | op-proposer | [1.18.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-proposer/v1.18.0)     | [1.18.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-proposer/v1.18.0) | ✅ up to date |
 | op-reth     | [2.12.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-reth/v2.12.0)         | [2.12.0](https://github.com/ethereum-optimism/optimism/releases/tag/op-reth/v2.12.0)     | ✅ up to date |
-| proxyd      | [4.43.0](https://github.com/ethereum-optimism/infra/releases/tag/proxyd/v4.43.0)             | [4.43.0](https://github.com/ethereum-optimism/infra/releases/tag/proxyd/v4.43.0)         | ✅ up to date |
+| proxyd      | [4.44.1](https://github.com/ethereum-optimism/infra/releases/tag/proxyd/v4.44.1)             | [4.44.1](https://github.com/ethereum-optimism/infra/releases/tag/proxyd/v4.44.1)         | ✅ up to date |
 
 ### Not tracked
 
@@ -72,8 +72,8 @@ Tools pinned in [`mise.toml`](https://github.com/agglayer/optimism-package/blob/
 
 | Tool          | Pinned version                                                                  | Latest stable version                                                           | Status        |
 | ------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------- |
-| foundry       | [1.10.1](https://github.com/foundry-rs/foundry/releases/tag/v1.10.1)            | [1.10.1](https://github.com/foundry-rs/foundry/releases/tag/v1.10.1)            | ✅ up to date |
-| just          | [1.59.0](https://github.com/casey/just/releases/tag/1.59.0)                     | [1.59.0](https://github.com/casey/just/releases/tag/1.59.0)                     | ✅ up to date |
+| foundry       | [1.11.0](https://github.com/foundry-rs/foundry/releases/tag/v1.11.0)            | [1.11.0](https://github.com/foundry-rs/foundry/releases/tag/v1.11.0)            | ✅ up to date |
+| just          | [1.60.0](https://github.com/casey/just/releases/tag/1.60.0)                     | [1.60.0](https://github.com/casey/just/releases/tag/1.60.0)                     | ✅ up to date |
 | kurtosis      | [1.23.0](https://github.com/kurtosis-tech/kurtosis/releases/tag/1.23.0)         | [1.23.0](https://github.com/kurtosis-tech/kurtosis/releases/tag/1.23.0)         | ✅ up to date |
 | kurtosis-lint | [0.0.7](https://github.com/ethereum-optimism/kurtosis-lint/releases/tag/v0.0.7) | [0.0.7](https://github.com/ethereum-optimism/kurtosis-lint/releases/tag/v0.0.7) | ✅ up to date |
 | kurtosis-test | [0.0.11](https://github.com/leovct/kurtosis-test/releases/tag/v0.0.11)          | [0.0.11](https://github.com/leovct/kurtosis-test/releases/tag/v0.0.11)          | ✅ up to date |
@@ -87,7 +87,7 @@ External Kurtosis packages the package depends on. Versions are pinned in the [`
 
 | Package                                                                                    | Pinned version                                                                                                | Latest stable version                                                                                                | Status        |
 | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ------------- |
-| [github.com/ethpandaops/ethereum-package](https://github.com/ethpandaops/ethereum-package) | [58ea169e1146](https://github.com/ethpandaops/ethereum-package/tree/58ea169e11461dc5bfd4a91bb03dce2873e252a1) | [HEAD (58ea169e1146)](https://github.com/ethpandaops/ethereum-package/tree/58ea169e11461dc5bfd4a91bb03dce2873e252a1) | ✅ up to date |
+| [github.com/ethpandaops/ethereum-package](https://github.com/ethpandaops/ethereum-package) | [676b35b7ba29](https://github.com/ethpandaops/ethereum-package/tree/676b35b7ba2948121387b3793fb0464d76c5b5c1) | [HEAD (676b35b7ba29)](https://github.com/ethpandaops/ethereum-package/tree/676b35b7ba2948121387b3793fb0464d76c5b5c1) | ✅ up to date |
 
 ### Additional
 

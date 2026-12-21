@@ -1,7 +1,7 @@
 [tools]
 
 # Core dependencies
-just = "1.59.0"
+just = "1.60.0"
 "github:leovct/kurtosis-test" = "v0.0.11"
 "github:kurtosis-tech/kurtosis-cli-release-artifacts" = "1.23.0"
 "yq" = "v4.55.1"
