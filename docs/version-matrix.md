@@ -14,7 +14,7 @@ The package runs the L1 with the ethereum-package default images. These are the 
 
 | Component  | Deployed version                                                         | Latest stable version                                                    | Status        |
 | ---------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------- |
-| geth       | [1.17.11](https://github.com/ethereum/go-ethereum/releases/tag/v1.17.11) | [1.17.11](https://github.com/ethereum/go-ethereum/releases/tag/v1.17.11) | ✅ up to date |
+| geth       | [1.17.12](https://github.com/ethereum/go-ethereum/releases/tag/v1.17.12) | [1.17.12](https://github.com/ethereum/go-ethereum/releases/tag/v1.17.12) | ✅ up to date |
 | lighthouse | [8.3.3](https://github.com/sigp/lighthouse/releases/tag/v8.3.3)          | [8.3.3](https://github.com/sigp/lighthouse/releases/tag/v8.3.3)          | ✅ up to date |
 
 ### L2
