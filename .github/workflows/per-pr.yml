@@ -13,8 +13,28 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      code: ${{ steps.changes.outputs.code }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - id: changes
+        uses: ./.github/workflows/actions/changes
+        with:
+          github_token: ${{ github.token }}
+
   run_with_args:
     name: Run kurtosis with arguments
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -41,6 +61,8 @@ jobs:
   # Make sure that `kurtosis run .` without an --args-file works fine (the defaults in input_parser.star are correct)
   run_without_args:
     name: Run kurtosis without arguments
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -91,3 +113,22 @@ jobs:
 
       - name: Run unit tests
         run: just test
+
+  # Check to require in the branch protection for this workflow's devnet jobs:
+  # they are skipped on docs-only pull requests, and a skipped matrix job never
+  # reports the per-entry names (Run kurtosis with arguments
+  # (./.github/tests/custom.yaml)...) that a required check would wait for.
+  deploy-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: always()
+    permissions: {}
+    needs:
+      - changes
+      - run_with_args
+      - run_without_args
+    steps:
+      - name: Fail if a job failed or was cancelled
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: jq -e '[.[].result] | any(. == "failure" or . == "cancelled") | not' <<< "$NEEDS"
