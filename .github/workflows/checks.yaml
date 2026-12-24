@@ -16,7 +16,7 @@ jobs:
   lint:
     permissions:
       contents: read
-    uses: 0xPolygon/kurtosis-workflows/.github/workflows/lint.yml@f8ed58e0fe06fa745ed8c9a81c06bb786924bfa8 # v0.1.6
+    uses: 0xPolygon/kurtosis-workflows/.github/workflows/lint.yml@25229d666288fe3fc28af5179116a5a054efa807 # v0.1.7
 
   package-pins:
     runs-on: ubuntu-latest
